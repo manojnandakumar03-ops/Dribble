@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover creative work and design inspiration.">
+    <title>Dribbble — Discover the World's Top Designers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'dribble/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="{% url 'home' %}" aria-label="Dribbble home">dribbble<span>.</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#inspiration">Inspiration</a>
+            <a href="#shots">Find Work</a>
+            <a href="#learn">Learn Design</a>
+            <a href="#pro">Go Pro</a>
+        </nav>
+        <div class="header-actions">
+            <a class="sign-in" href="#signin">Sign in</a>
+            <a class="button button-dark button-small" href="#join">Sign up</a>
+        </div>
+        <button class="menu-toggle" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    </header>
+
+    <main>
+        <section class="hero" id="inspiration">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> The home of design inspiration</div>
+            <h1>Discover the world’s<br><span>top designers</span> & creatives</h1>
+            <p class="hero-copy">Dribbble is where designers get inspired, share their work, and grow their careers.</p>
+            <form class="search-form" method="get" action="{% url 'home' %}">
+                <span class="search-icon">⌕</span>
+                <input type="search" name="q" value="{{ query }}" placeholder="What are you looking for?" aria-label="Search designs">
+                <button type="submit" aria-label="Search">Search</button>
+            </form>
+            <div class="trending">
+                <span>Trending:</span>
+                <a href="?q=branding">branding</a>
+                <a href="?q=mobile">mobile</a>
+                <a href="?q=web">web design</a>
+                <a href="?q=illustration">illustration</a>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="shots">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Made by creatives, for creatives</p>
+                    <h2>{% if query %}Results for “{{ query }}”{% else %}Explore inspiring designs{% endif %}</h2>
+                </div>
+                <a class="filter-link" href="{% url 'home' %}">Explore all <span>↗</span></a>
+            </div>
+
+            <div class="shot-grid">
+                {% for shot in shots %}
+                <article class="shot-card">
+                    <a class="shot-image {{ shot.tone }}" href="#join" aria-label="View {{ shot.title }}">
+                        <img src="{{ shot.image }}" alt="{{ shot.title }}" loading="lazy">
+                        <span class="image-overlay"><span>View shot ↗</span></span>
+                    </a>
+                    <div class="shot-info">
+                        <div class="designer-avatar">{{ shot.designer|slice:":1" }}</div>
+                        <div class="shot-title-wrap">
+                            <h3>{{ shot.title }}</h3>
+                            <p>{{ shot.designer }}</p>
+                        </div>
+                        <span class="shot-category">{{ shot.category }}</span>
+                        <span class="like-count">♥ {{ shot.likes }}</span>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty-state">
+                    <h3>No designs found</h3>
+                    <p>Try another search term or explore all designs.</p>
+                    <a class="button button-dark" href="{% url 'home' %}">Show all designs</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="join-section" id="join">
+            <div class="join-content">
+                <p class="section-kicker">Your next big idea starts here</p>
+                <h2>Find your next design<br>inspiration.</h2>
+                <p>Join a community of talented designers and discover creative work that moves you.</p>
+                <a href="#signup" class="button button-light">Join Dribbble <span>→</span></a>
+            </div>
+            <div class="join-decoration decoration-one"></div>
+            <div class="join-decoration decoration-two"></div>
+            <div class="join-spark">✳</div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="learn">
+        <a class="wordmark footer-logo" href="{% url 'home' %}">dribbble<span>.</span></a>
+        <p>Made for the love of design.</p>
+        <div class="footer-details">
+            <span>Designed & developed by <strong>YOUR NAME</strong></span>
+            <span>Register No: <strong>YOUR REGISTER NUMBER</strong></span>
+            <span>© 2026 Dribbble Clone — Academic project</span>
+        </div>
+    </footer>
+</body>
+</html>
